@@ -92,8 +92,26 @@ public class SaveToCSV implements Serializable {
         }
     }
 
+    public void exportToBinary(Path fileBin) throws IOException {
+        try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(fileBin.toFile()))) {
+            oos.writeObject(items);
+        }
+    }
 
-
-
+    public String genID(TypeMedia mediaType) {
+        String prefix = mediaType.idLabel();
+        int max = 0;
+        for (MediaItem item : items) {
+            String id = item.getID();
+            if (id != null && id.startsWith(prefix + "-")) {
+                String end = id.substring(prefix.length() + 1);
+                try {
+                    int n = Integer.parseInt(end);
+                    if (n > max) max = n;
+                } catch (NumberFormatException e) {}
+            }
+        }
+        return String.format("%s-%03d", prefix, max + 1);
+    }
 
 }
