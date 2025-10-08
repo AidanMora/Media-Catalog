@@ -12,7 +12,7 @@ public class Album extends MediaItem {
 
     @Override
     public String summary() {
-        return String.format("{Album} %s / %s (%d), %d Pages / ID= %s", title, artist, year, trackCount, id);
+        return String.format("{Album} %s / %s (%d), %d Tracks / ID= %s", title, artist, year, trackCount, id);
     }
 
     @Override
