@@ -25,14 +25,13 @@ public enum TypeMedia {
      * @return returns null? I am not entirely sure why it must return something there.
      */
     public static TypeMedia fromString(String s) {
+        String input = (s == null) ? "" : s.trim(); // in case of null, and it still trims
         for (TypeMedia media : TypeMedia.values()) {
-            if (media.idLabel.equalsIgnoreCase(s)) {
+            if (media.csvName().equalsIgnoreCase(input) || media.name().equalsIgnoreCase(input)) {
                 return media;
             }
-            throw new IllegalArgumentException("Invalid Media Type: " + s  + "\n(Must be Movie|Album|Book) :)");
 
         }
-        return null; // not sure why I needed a return statement here
-                    // but it gave error until I returned null?
+        throw new IllegalArgumentException("Invalid Media Type: " + s  + "\n(Must be Movie|Album|Book) :)");
     }
 }
