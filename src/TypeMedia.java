@@ -1,3 +1,6 @@
+/**
+ * Enumerator with ID label which will helps, with making Serials
+ */
 public enum TypeMedia {
     ALBUM("Album", "AL"),
     MOVIE("Movie", "MV"),
@@ -6,6 +9,11 @@ public enum TypeMedia {
     private final String fileName;
     private final String idLabel;
 
+    /**
+     *
+     * @param fileName the name of file saved
+     * @param idLabel the label abbreviation with number
+     */
     TypeMedia(String fileName, String idLabel) {
         this.fileName = fileName;
         this.idLabel = idLabel;
