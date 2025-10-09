@@ -83,6 +83,11 @@ public class SaveToCSV implements Serializable {
         }
     }
 
+    /**
+     * Writes the objects to a csv file
+     * @param file
+     * @throws IOException
+     */
     public void saveCSVFile(Path file) throws IOException {
         try (BufferedWriter writer = Files.newBufferedWriter(file)) {
             for (MediaItem item : items) {
@@ -92,12 +97,23 @@ public class SaveToCSV implements Serializable {
         }
     }
 
+    /**
+     * exports objects to .bin file
+     * @param fileBin
+     * @throws IOException
+     */
     public void exportToBinary(Path fileBin) throws IOException {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(fileBin.toFile()))) {
             oos.writeObject(items);
         }
     }
 
+    /**
+     * generates the unique ID for each instance of objects.
+     * adds the prefix depending on the media type
+     * @param mediaType book, album, movie
+     * @return formatted generated ID
+     */
     public String genID(TypeMedia mediaType) {
         String prefix = mediaType.idLabel();
         int max = 0;

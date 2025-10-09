@@ -4,6 +4,9 @@ import java.util.List;
 import java.util.Scanner;
 
 
+/**
+ * Houses all input/output functionality for the CLI menu
+ */
 public class CLI {
     private static final Path csvPath = Paths.get("catalog.csv");
     private static final Path binaryPath = Paths.get("catalog.bin");
@@ -55,6 +58,10 @@ public class CLI {
         System.out.println("Thanks for using the Media Catalog bye.");
     }
 
+    /**
+     * listAll is like SELECT * for the objects, uses Summary()
+     * @param catalog
+     */
     private static void listAll(SaveToCSV catalog) {
         List<MediaItem> items = catalog.getItems();
         if (items.isEmpty()) {
@@ -66,6 +73,13 @@ public class CLI {
         }
     }
 
+    /**
+     * Function to add the item and will create a new object instance
+     * Adds it to the list if valid
+     * ALso generate unique ID
+     * @param SC scanner
+     * @param catalog
+     */
     private static void addItemCLI(Scanner SC, SaveToCSV catalog) {
         System.out.println("Enter [Book] : [Movie] : [Album]: ");
         String stringType = SC.nextLine().trim();
@@ -113,6 +127,11 @@ public class CLI {
             System.out.println("Invalid input");
         }
     }
+
+    /**
+     * Save that instance of the catalog to catalog.csv
+     * @param catalog
+     */
     private static void saveCsv(SaveToCSV catalog) {
         try {
             catalog.saveCSVFile(csvPath);
@@ -122,6 +141,10 @@ public class CLI {
         }
     }
 
+    /**
+     * Exports the catalog to a .bin file
+     * @param catalog
+     */
     private static void exportBin(SaveToCSV catalog) {
         try {
             catalog.exportToBinary(binaryPath);
@@ -131,6 +154,13 @@ public class CLI {
         }
     }
 
+    /**
+     * helper method, to print the number input from the user
+     * if it's not an int it will through exception
+     * @param SC scanner
+     * @param message message prior to the input
+     * @return value entered by user
+     */
     private static int inputHandler(Scanner SC, String message) {
         System.out.println(message);
         String s = SC.nextLine().trim();
