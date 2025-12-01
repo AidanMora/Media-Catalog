@@ -30,7 +30,7 @@ public enum TypeMedia {
      * The logic for checking if the media type entered by the user is valid or not
      * If it isn't an exception is thrown.
      * @param s String parameter (whatever the user is entering)
-     * @return returns null? I am not entirely sure why it must return something there.
+     * @return media
      */
     public static TypeMedia fromString(String s) {
         String input = (s == null) ? "" : s.trim(); // in case of null, and it still trims
@@ -40,6 +40,6 @@ public enum TypeMedia {
             }
 
         }
-        throw new IllegalArgumentException("Invalid Media Type: " + s  + "\n(Must be Movie|Album|Book) :)");
+        throw new IllegalArgumentException("Invalid Media Type: " + s  + "(Must be Movie|Album|Book)");
     }
 }

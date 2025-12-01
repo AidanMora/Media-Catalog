@@ -3,7 +3,6 @@ import java.nio.file.Paths;
 import java.util.List;
 import java.util.Scanner;
 
-
 /**
  * Houses all input/output functionality for the CLI menu
  */
@@ -17,7 +16,7 @@ public class CLI {
         try {
             catalog.loadCsvFile(csvPath);
         } catch (Exception e) {
-            System.err.println("Error :/ \n" + e.getMessage());
+            System.err.println("Error: " + e.getMessage());
         }
         boolean caseLoop = true;
         while (caseLoop) {
@@ -137,7 +136,7 @@ public class CLI {
             catalog.saveCSVFile(csvPath);
             System.out.println("Items saved to: " + csvPath);
         } catch (Exception e) {
-            System.out.println("Error Saving: " +e.getMessage() + ":/" );
+            System.out.println("Error Saving: " +e.getMessage());
         }
     }
 
@@ -150,7 +149,7 @@ public class CLI {
             catalog.exportToBinary(binaryPath);
             System.out.println("Items saved to: " + binaryPath);
         } catch (Exception e) {
-            System.out.println("Error Saving: " +e.getMessage() + ":/" );
+            System.out.println("Error Saving: " +e.getMessage());
         }
     }
 
